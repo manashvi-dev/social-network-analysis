@@ -1,12 +1,15 @@
-Frank,24,ML engineer,ml coding
-Eve,26,Product manager,travel reading
-Alice,30,Engineer,coding hiking
-Bob,25,Designer,art music
-Carol,28,Data scientist,ml hiking
+eve,0,,
 Dave,32,Backend dev,coding chess
+Carol,28,Data scientist,ml hiking
+Frank,24,ML engineer,ml coding
+aman,21,photography,camera
+Eve,26,Product manager,travel reading
+Bob,25,Designer,art music
+Alice,30,Engineer,coding hiking
 
+eve,aman,8
+Dave,Carol,7
+Carol,Frank,6
+Carol,Bob,5
 Frank,Eve,4
-Frank,Carol,6
-Alice,Bob,8
-Bob,Carol,5
-Carol,Dave,7
+Bob,Alice,8
