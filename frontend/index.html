@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Social Network Analysis</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header>
+  <h1>Social Network <span>Analysis</span></h1>
+  <div class="badge">C++ Backend · Graph Algorithms</div>
+</header>
+
+<main>
+
+  <!-- Left panel — controls -->
+  <div id="left-panel">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('network')">Network</button>
+      <button class="tab" onclick="switchTab('analyze')">Analyze</button>
+      <button class="tab" onclick="switchTab('path')">Path</button>
+    </div>
+
+    <!-- Network tab -->
+    <div class="tab-content active" id="tab-network">
+      <div class="form-group">
+        <label>Add user</label>
+        <input id="add-name" placeholder="Name" />
+        <input id="add-age"  placeholder="Age" type="number" />
+        <input id="add-bio"  placeholder="Bio" />
+        <button class="btn primary" onclick="addUser()">+ Add User</button>
+      </div>
+      <hr class="divider"/>
+      <div class="form-group">
+        <label>Add friendship</label>
+        <input id="friend-u" placeholder="User 1" />
+        <input id="friend-v" placeholder="User 2" />
+        <input id="friend-w" placeholder="Weight (1-10)" type="number" value="5"/>
+        <button class="btn blue" onclick="addFriend()">+ Add Friendship</button>
+      </div>
+      <hr class="divider"/>
+      <div class="form-group">
+        <label>Remove friendship</label>
+        <input id="remove-u" placeholder="User 1" />
+        <input id="remove-v" placeholder="User 2" />
+        <button class="btn" onclick="removeFriend()">Remove</button>
+      </div>
+    </div>
+
+    <!-- Analyze tab -->
+    <div class="tab-content" id="tab-analyze">
+      <div class="form-group">
+        <label>Friend suggestions (BFS)</label>
+        <input id="suggest-u" placeholder="Username" />
+        <button class="btn primary" onclick="getSuggestions()">Get Suggestions</button>
+      </div>
+      <hr class="divider"/>
+      <div class="form-group">
+        <label>Jaccard recommendations</label>
+        <input id="recommend-u" placeholder="Username" />
+        <input id="recommend-n" placeholder="Top N" type="number" value="5"/>
+        <button class="btn blue" onclick="getRecommendations()">Recommend</button>
+      </div>
+      <hr class="divider"/>
+      <div class="form-group">
+        <label>Mutual friends</label>
+        <input id="mutual-u" placeholder="User 1" />
+        <input id="mutual-v" placeholder="User 2" />
+        <button class="btn" onclick="getMutual()">Find Mutual</button>
+      </div>
+      <hr class="divider"/>
+      <button class="btn" onclick="getPageRank()">PageRank Scores</button>
+      <button class="btn" onclick="getBetweenness()">Betweenness Centrality</button>
+      <button class="btn" onclick="getCommunities()">Detect Communities</button>
+    </div>
+
+    <!-- Path tab -->
+    <div class="tab-content" id="tab-path">
+      <div class="form-group">
+        <label>Shortest path (Dijkstra)</label>
+        <input id="dijk-src" placeholder="From" />
+        <input id="dijk-dst" placeholder="To" />
+        <button class="btn primary" onclick="dijkstra()">Find Path</button>
+      </div>
+      <hr class="divider"/>
+      <div class="form-group">
+        <label>Six degrees of separation</label>
+        <input id="six-u" placeholder="User 1" />
+        <input id="six-v" placeholder="User 2" />
+        <button class="btn blue" onclick="sixDegrees()">Check</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <div id="canvas-area">
+    <canvas id="network-canvas"></canvas>
+  </div>
+
+  <!-- Right panel — results -->
+  <div id="right-panel">
+
+    <!-- Stats -->
+    <div class="card">
+      <div class="card-title">Network Stats</div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-nodes">0</div>
+          <div class="stat-lbl">Nodes</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-edges">0</div>
+          <div class="stat-lbl">Edges</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-avg">0</div>
+          <div class="stat-lbl">Avg Degree</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-max">0</div>
+          <div class="stat-lbl">Max Degree</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="card" id="results-card">
+      <div class="card-title" id="results-title">Results</div>
+      <div id="results-body">
+        <div class="empty-state">Run an analysis to see results</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script src="./script.js"></script>
+</body>
+</html>

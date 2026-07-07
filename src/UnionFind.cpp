@@ -1,5 +1,10 @@
 #include "UnionFind.h"
 #include <iostream>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
 
 void UnionFind::makeSet(vector<string> users){
     for(string user:users){
